@@ -1,5 +1,6 @@
 package com.github.besok.foresterintellijplugin.run.nav;
 
+import com.github.besok.foresterintellijplugin.run.RunEditorCheckBoxes;
 import com.intellij.openapi.fileChooser.FileChooserDescriptorFactory;
 import com.intellij.openapi.options.ConfigurationException;
 import com.intellij.openapi.options.SettingsEditor;
@@ -46,6 +47,9 @@ public class Nav2Editor extends SettingsEditor<Nav2Run> {
         autodetectCheckBox.addItemListener((l) -> treeV.setVisible(!treeV.isVisible()));
         projectRootCheckBox.addItemListener((l) -> rootV.setVisible(!rootV.isVisible()));
         outputFlag.addItemListener((l) -> output.setVisible(!output.isVisible()));
+
+        RunEditorCheckBoxes.onUserChange(this::fireEditorStateChanged,
+                autodetectCheckBox, projectRootCheckBox, outputFlag, loggingCheckBox);
 
         myPanel = FormBuilder
                 .createFormBuilder()

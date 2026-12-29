@@ -1,5 +1,6 @@
 package com.github.besok.foresterintellijplugin.run.sim;
 
+import com.github.besok.foresterintellijplugin.run.RunEditorCheckBoxes;
 import com.intellij.openapi.fileChooser.FileChooserDescriptorFactory;
 import com.intellij.openapi.options.ConfigurationException;
 import com.intellij.openapi.options.SettingsEditor;
@@ -52,6 +53,9 @@ public class SimEditor extends SettingsEditor<SimRun> {
         defProfile.addItemListener((l) -> {
             profile.setVisible(!profile.isVisible());
         });
+
+        RunEditorCheckBoxes.onUserChange(this::fireEditorStateChanged,
+                autodetectCheckBox, projectRootCheckBox, defProfile, loggingCheckBox);
 
         myPanel = FormBuilder
                 .createFormBuilder()

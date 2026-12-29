@@ -1,5 +1,6 @@
 package com.github.besok.foresterintellijplugin.run.viz;
 
+import com.github.besok.foresterintellijplugin.run.RunEditorCheckBoxes;
 import com.intellij.openapi.fileChooser.FileChooserDescriptorFactory;
 import com.intellij.openapi.options.ConfigurationException;
 import com.intellij.openapi.options.SettingsEditor;
@@ -46,6 +47,9 @@ public class VisEditor extends SettingsEditor<VizRun> {
         autodetectCheckBox.addItemListener((l) -> treeV.setVisible(!treeV.isVisible()));
         projectRootCheckBox.addItemListener((l) -> rootV.setVisible(!rootV.isVisible()));
         outputFlag.addItemListener((l) -> output.setVisible(!output.isVisible()));
+
+        RunEditorCheckBoxes.onUserChange(this::fireEditorStateChanged,
+                autodetectCheckBox, projectRootCheckBox, outputFlag, loggingCheckBox);
 
         myPanel = FormBuilder
                 .createFormBuilder()
